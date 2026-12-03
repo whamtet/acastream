@@ -26,9 +26,10 @@
      (reset! temp-slideshow {:slides [] :notes [] :updated (Date.)})
      new-id)))
 
+(defn- group-by-textbook [s]
+  (util/group-by-other #(re-find #"\w+" (:slideshow_name %)) s))
 (defn get-slideshows [query-fn tab]
-  (let [grouped (util/group-by-other #(re-find #"\w+" (:slideshow_name %))
-                                     (query-fn :get-slideshows {}))]
+  (let [grouped (group-by-textbook (query-fn :get-slideshows {}))]
     [(->> tab
           grouped
           (sort-by :slideshow_name util/compare-names)
@@ -36,8 +37,9 @@
      (->> grouped keys sort)]))
 
 (defn get-slideshows-flat [query-fn]
-  (->> (query-fn :get-slideshows-flat {})
-       (sort-by :slideshow_name util/compare-names)))
+  (update-vals
+   (group-by-textbook (query-fn :get-slideshows-flat {}))
+   #(sort-by :slideshow_name util/compare-names %)))
 
 (defn- recent? [x]
   (and x

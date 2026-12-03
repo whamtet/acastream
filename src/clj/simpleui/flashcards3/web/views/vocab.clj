@@ -5,10 +5,18 @@
     [simpleui.flashcards3.web.htmx :refer [page-htmx defcomponent]]))
 
 (defcomponent vocabs [req]
-  [:div.p-2.gap-2.flex.flex-col
-   (for [{:keys [slideshow_id slideshow_name]} (slideshow/get-slideshows-flat query-fn)]
-     [:div
-      [:a.text-clj-blue {:href (format "../vocab/%s/" slideshow_id)} slideshow_name]])])
+  (let [x (slideshow/get-slideshows-flat query-fn)]
+    [:div.p-2.gap-2.flex.flex-col
+     (for [[textbook] x]
+       [:div
+        [:a.text-clj-blue {:href (str "#" textbook)} textbook]])
+     [:div "****************"]
+     (for [[textbook slideshows] x]
+       (list
+        [:div {:id textbook}]
+        (for [{:keys [slideshow_id slideshow_name]} slideshows]
+          [:div
+           [:a.text-clj-blue {:href (format "../vocab/%s/" slideshow_id)} slideshow_name]])))]))
 
 (defcomponent vocab [req]
   [:div.p-2.gap-2.flex.flex-col
