@@ -646,7 +646,7 @@
   (update-vals data format-gen))
 (def lessons (->> funcs keys (sort-by identity util/compare-names)))
 
-(defn line-group [lesson n]
+(defn- line-group [lesson n]
   (when-let [f (funcs lesson)]
     (->> 100
          range
@@ -654,6 +654,14 @@
          distinct
          (filter #(.contains % "_"))
          (take n))))
+
+(def cache (atom {}))
+(defn line-group-cached [lesson n force?]
+  (or
+   (when-not force? (@cache lesson))
+   (let [x (line-group lesson n)]
+     (swap! cache assoc lesson x)
+     x)))
 
 (defn sentence-pair [lesson i]
   (when-let [f (funcs lesson)]

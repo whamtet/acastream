@@ -2,6 +2,7 @@
   (:require
     [simpleui.core :as simpleui]
     [simpleui.flashcards3.web.controllers.grammar :as grammar]
+    [simpleui.flashcards3.web.views.components :as components]
     [simpleui.flashcards3.web.htmx :refer [page-htmx defcomponent]]))
 
 (def links
@@ -26,14 +27,23 @@
       {:css ["../output.css"]}
       links))))
 
-(defcomponent lesson-ui [req lesson ^:long n]
-  [:div
+(defcomponent ^:endpoint lesson-ui [req lesson ^:long n ^:boolean force]
+  [:div {:hx-target "this"}
+   [:form {:class "flex m-2 items-center print:hidden"
+           :hx-post "lesson-ui"
+           :hx-vals {:force true :lesson lesson}}
+    [:label.mr-2 "Size: "]
+    [:input {:class "p-2 rounded-md border mr-2"
+             :type "number"
+             :name "n"
+             :value n}]
+    (components/submit "Refresh")]
    (repeat 10
            [:div.mb-6
             (map-indexed
               (fn [i x]
                 [:div.flex [:span.mr-2 (format "%s) " (inc i))] x])
-              (grammar/line-group lesson n))])])
+              (grammar/line-group-cached lesson n force))])])
 
 (defn ui-routes-lesson [{:keys [query-fn]}]
   (simpleui/make-routes
