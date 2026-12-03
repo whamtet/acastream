@@ -32,7 +32,7 @@
            [:div.mb-6
             (map-indexed
               (fn [i x]
-                [:div (format "%s)" (inc i)) x])
+                [:div.flex [:span.mr-2 (format "%s) " (inc i))] x])
               (grammar/line-group lesson n))])])
 
 (defn ui-routes-lesson [{:keys [query-fn]}]
