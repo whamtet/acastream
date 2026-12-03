@@ -19,7 +19,7 @@
   (if (empty? s)
     ""
     (let [i (if (string? s) (count s) (->> s (map count) (apply max)))]
-      (-> i (+ 2) (repeat "_") string/join))))
+      (-> i (* 2) (repeat "_") string/join))))
 
 (defn- format-gen* [s args]
   (let [matches (filter vector? args)

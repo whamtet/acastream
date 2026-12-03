@@ -14,7 +14,7 @@
              (map-indexed
               (fn [kd s]
                 (if (= k kd)
-                  (-> s count (+ 2) (repeat \_) string/join)
+                  (-> s count (* 2) (repeat \_) string/join)
                   s)))
              (string/join " ")
              .trim)))))
