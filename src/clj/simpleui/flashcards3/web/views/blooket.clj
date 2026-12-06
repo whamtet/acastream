@@ -13,6 +13,10 @@
     [:input {:type "submit"
              :value "Create"
              :class "bg-clj-blue py-1.5 px-3 rounded-lg text-white mr-2"}]
+    [:input {:type "submit"
+             :value "Create Bamboozle"
+             :formaction "../bamboozle-csv"
+             :class "bg-clj-blue py-1.5 px-3 rounded-lg text-white mr-2"}]
     [:button {:type "submit"
               :formaction "../kahoot"
               :class "bg-gray-500 py-1.5 px-3 rounded-lg text-white"}

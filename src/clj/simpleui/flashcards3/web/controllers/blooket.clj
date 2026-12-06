@@ -6,14 +6,14 @@
 
 (defn- csv-row [row]
   (->> row (map #(str \" % \")) (string/join ",")))
-(defn- csv-rows* [grid]
+(defn- csv-rows [grid]
   (->> grid (map csv-row) (string/join "\r\n")))
 
 ;; just in case
 (def header (-> "blooket.csv" io/resource slurp .trim))
 
-(defn- csv-rows [grid]
-  (str header "\r\n" (csv-rows* grid)))
+(defn- csv-rows-blooket [grid]
+  (str header "\r\n" (csv-rows grid)))
 
 (def time-limit 15)
 (def time-limit-kahoot 20)
@@ -30,6 +30,14 @@
        [answer]
        (drop insert-index other-answers)
        [time-limit (inc insert-index)]))))
+
+(defn- bamboozle-row [answers]
+  (fn [question answer]
+    (->> answers
+         (remove #(= answer %))
+         shuffle
+         (take 3)
+         (concat [question answer]))))
 
 (defn- kahoot-row [answers]
   (fn [question answer]
@@ -53,8 +61,15 @@
   (let [questions (split-lines questions)
         answers (split-lines answers)
         [questions answers] (shuffle-together questions answers)]
-    (csv-rows
+    (csv-rows-blooket
      (map (phrase-row answers) (range) questions answers))))
+
+(defn csv-bamboozle [{:keys [questions answers]}]
+  (let [questions (split-lines questions)
+        answers (split-lines answers)
+        [questions answers] (shuffle-together questions answers)]
+    (csv-rows
+     (map (bamboozle-row answers) questions answers))))
 
 (defn kahoot [{:keys [questions answers]}]
   (let [questions (split-lines questions)

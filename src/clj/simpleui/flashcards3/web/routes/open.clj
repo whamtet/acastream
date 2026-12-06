@@ -109,6 +109,11 @@
       {:status 200
        :headers {"Content-Type" "text/csv"}
        :body (-> req :params controllers.blooket/csv)})]
+   ["/bamboozle-csv"
+    (fn [req]
+      {:status 200
+       :headers {"Content-Type" "text/plain"}
+       :body (-> req :params controllers.blooket/csv-bamboozle)})]
    ["/grammar" (route-data opts) (grammar/ui-routes opts)]
    ["/grammar-game" (route-data opts) (grammar/ui-routes-game opts)]
    ["/grammar-lesson" (route-data opts) (grammar/ui-routes-lesson opts)]
